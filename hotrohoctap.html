@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chatbot AI hỗ trợ tra cứu thông tin tuyển sinh đại học, điểm chuẩn, chỉ tiêu và tổ hợp xét tuyển từ nguồn chính thức.">
+    <title>Chatbot AI Tư Vấn Tuyển Sinh - Đổi Mới Giáo Dục</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f7696'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='32' font-family='Arial'%3E🎓%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
+                <span>Đổi Mới Giáo Dục</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Điều hướng chính">
+                <a href="index.html">Trang chủ</a>
+                <a href="tuvantohop.html">Tổ hợp lớp 10</a>
+                <a href="holland_ai.html">Holland AI</a>
+                <a href="hotrohoctap.html" class="active">Tư vấn ĐH</a>
+                <a href="hocluyen.html">Hỗ trợ học tập</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="icon-btn" id="btn-api-settings" title="Cấu hình máy chủ AI (Vercel)" aria-label="Cấu hình máy chủ AI">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Mở menu" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="page-banner-inner">
+            <div>
+                <h1><i class="fas fa-robot"></i> Chatbot AI Tư Vấn Tuyển Sinh Đại Học</h1>
+                <p>Tra cứu thông tin ngành học, tổ hợp xét tuyển và điểm chuẩn từ nguồn chính thức (ưu tiên .edu.vn, .gov.vn).</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="page-container narrow">
+        <div class="chat-shell">
+            <div class="chat-toolbar">
+                <div style="font-size: 0.88rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-shield-alt" style="color: var(--primary);"></i> Không nhập họ tên hay thông tin cá nhân
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-new-chat"><i class="fas fa-plus"></i> Cuộc trò chuyện mới</button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="msg-row bot">
+                    <div class="msg-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="msg-bubble markdown-body">Xin chào! Bạn cần tìm hiểu thông tin tuyển sinh đại học nào? Mình sẽ tra cứu trực tuyến từ nguồn chính thức, ghi rõ năm số liệu và dẫn link tham khảo cho bạn.</div>
+                </div>
+            </div>
+            <div class="quick-prompts">
+                <button type="button" class="prompt-chip" data-prompt="Ngành Công nghệ thông tin thường xét tuyển những tổ hợp môn nào?">Tổ hợp xét tuyển ngành CNTT</button>
+                <button type="button" class="prompt-chip" data-prompt="So sánh ngành Khoa học máy tính và Kỹ thuật phần mềm về chương trình học và cơ hội việc làm.">So sánh KHMT &amp; KTPM</button>
+                <button type="button" class="prompt-chip" data-prompt="Các phương thức xét tuyển phổ biến của các trường đại học tại Việt Nam hiện nay là gì?">Các phương thức xét tuyển ĐH</button>
+            </div>
+            <form class="chat-form" id="chat-form">
+                <textarea id="chat-input" rows="2" maxlength="1000" placeholder="Nhập câu hỏi tuyển sinh (Enter để gửi, Shift+Enter xuống dòng)..." aria-label="Nhập câu hỏi tuyển sinh"></textarea>
+                <button type="submit" class="btn btn-primary" id="send-btn" aria-label="Gửi câu hỏi"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="index.html">Trang chủ</a>
+                <a href="tuvantohop.html">Tư vấn tổ hợp lớp 10</a>
+                <a href="holland_ai.html">Trắc nghiệm Holland</a>
+                <a href="hocluyen.html">Hỗ trợ Học tập</a>
+            </div>
+            <p><strong>Dự án Đổi Mới Giáo Dục</strong> • Hệ Thống Hỗ Trợ Học Tập &amp; Hướng Nghiệp Thông Minh</p>
+            <p>Thông tin chỉ mang tính chất tham khảo; vui lòng đối chiếu với thông báo chính thức của trường đại học.</p>
+        </div>
+    </footer>
+
+    <script src="assets/app.js"></script>
+    <script>
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+        const sendBtn = document.getElementById('send-btn');
+        let isBusy = false, chatHistory = [];
+
+        function addMessage(role, contentHtml, rawText = '', isError = false) {
+            const row = document.createElement('div');
+            row.className = `msg-row ${role}${isError ? ' error' : ''}`;
+            const icon = role === 'user' ? 'fa-user' : (isError ? 'fa-exclamation-triangle' : 'fa-robot');
+            row.innerHTML = `<div class="msg-avatar"><i class="fas ${icon}"></i></div><div class="msg-bubble ${role === 'bot' ? 'markdown-body' : ''}">${contentHtml}</div>`;
+            if (role === 'bot' && rawText && !isError) {
+                const actions = document.createElement('div');
+                actions.className = 'msg-actions';
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'msg-copy-btn';
+                copyBtn.innerHTML = '<i class="fas fa-copy"></i> Sao chép';
+                copyBtn.addEventListener('click', () => EduApp.copyText(rawText, copyBtn));
+                actions.appendChild(copyBtn);
+                row.querySelector('.msg-bubble').appendChild(actions);
+            }
+            chatMessages.appendChild(row);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return row;
+        }
+
+        async function sendQuestion(text) {
+            const q = String(text || '').trim();
+            if (!q || isBusy) return;
+            addMessage('user', EduApp.escapeHtml(q));
+            chatInput.value = '';
+            isBusy = true;
+            sendBtn.disabled = true;
+            const loading = addMessage('bot', '<div class="typing-dots"><span></span><span></span><span></span></div> <span style="font-size:0.85rem;color:var(--text-muted);margin-left:6px;">Đang tra cứu nguồn chính thức...</span>');
+            try {
+                const data = await EduApp.callChatAPI({ message: q, type: 'tuvan', history: chatHistory });
+                loading.remove();
+                const reply = data.reply || 'Chưa có thông tin chính thức.';
+                addMessage('bot', EduApp.renderMarkdown(reply), reply);
+                chatHistory.push({ role: 'user', text: q }, { role: 'model', text: reply });
+                if (chatHistory.length > 8) chatHistory = chatHistory.slice(-8);
+            } catch (err) {
+                loading.remove();
+                const extraBtn = err.isStaticHostError ? `<div style="margin-top:8px;"><button type="button" class="btn btn-secondary btn-sm" onclick="EduApp.openApiSettingsModal()"><i class="fas fa-cog"></i> Cấu hình URL Vercel</button></div>` : '';
+                addMessage('bot', `<strong>Lỗi:</strong> ${EduApp.escapeHtml(err.message)}${extraBtn}`, '', true);
+            } finally {
+                isBusy = false;
+                sendBtn.disabled = false;
+                chatInput.focus();
+            }
+        }
+
+        chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); chatForm.requestSubmit(); } });
+        chatForm.addEventListener('submit', (e) => { e.preventDefault(); sendQuestion(chatInput.value); });
+        document.querySelectorAll('.prompt-chip').forEach((chip) => chip.addEventListener('click', () => sendQuestion(chip.dataset.prompt)));
+        document.getElementById('btn-new-chat').addEventListener('click', () => {
+            chatHistory = [];
+            chatMessages.innerHTML = `<div class="msg-row bot"><div class="msg-avatar"><i class="fas fa-robot"></i></div><div class="msg-bubble markdown-body">Đã bắt đầu cuộc trò chuyện mới. Bạn muốn tra cứu ngành học hay trường đại học nào?</div></div>`;
+            EduApp.showToast('Đã làm mới cuộc trò chuyện.', 'info', 2000);
+        });
+    </script>
+</body>
+</html>
