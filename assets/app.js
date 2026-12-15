@@ -1,6 +1,7 @@
 (function () {
     // Tự động trỏ về backend Vercel khi chạy trên GitHub Pages; khi chạy trên Vercel dùng cùng domain (/api/chat)
     const DEFAULT_API_BASE = 'https://duandoimoigiaoduc.vercel.app';
+    const SHARED_BACKUP_API = 'https://lihkhoahockithuat.vercel.app/api/chat';
     const API_STORAGE_KEY = 'dmdg_api_base';
 
     function normalizeBase(url) {
@@ -121,6 +122,23 @@
                 try { data = rawText ? JSON.parse(rawText) : null; } catch { data = null; }
 
                 if (res.ok && data && typeof data.reply === 'string') return data;
+
+                // Nếu dự án mới chưa kịp cấu hình GEMINI_API_KEY riêng, tự động dự phòng sang backend chung đang hoạt động
+                if (res.status === 500 && data?.error && /GEMINI_API_KEY/i.test(data.error) && endpoint !== SHARED_BACKUP_API) {
+                    const backupRes = await fetchWithTimeout(
+                        SHARED_BACKUP_API,
+                        {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        },
+                        55000
+                    );
+                    const backupText = await backupRes.text();
+                    let backupData = null;
+                    try { backupData = backupText ? JSON.parse(backupText) : null; } catch { backupData = null; }
+                    if (backupRes.ok && backupData && typeof backupData.reply === 'string') return backupData;
+                }
 
                 if ((res.status === 404 || res.status === 405) && !data) {
                     const err = new Error('Không tìm thấy backend AI (/api/chat). Hãy bấm biểu tượng bánh răng (⚙️) ở góc trên để kiểm tra hoặc nhập URL Vercel của dự án.');
