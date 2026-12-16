@@ -4,12 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Phân tích bảng điểm lớp 6 đến lớp 9 và xu hướng Holland để tư vấn cụm môn lựa chọn vào lớp 10 theo chương trình GDPT 2018.">
-    <title>Tư Vấn Cụm Môn Lựa Chọn Lớp 10 - Đổi Mới Giáo Dục</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f7696'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='32' font-family='Arial'%3E🎓%3C/text%3E%3C/svg%3E">
+    <title>Chọn môn lớp 10 (GDPT 2018) — Đổi mới giáo dục</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231e40af'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='26' font-weight='700' font-family='sans-serif'%3EĐM%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/styles.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -17,44 +16,45 @@
         .stack { display: flex; flex-direction: column; gap: 20px; }
         .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 16px; }
         .score-table { width: 100%; border-collapse: collapse; min-width: 560px; }
-        .score-table th, .score-table td { padding: 8px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: center; font-size: 0.9rem; }
+        .score-table th, .score-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: center; font-size: 0.89rem; }
         .score-table th:last-child, .score-table td:last-child { border-right: none; }
         .score-table tr:last-child td { border-bottom: none; }
-        .score-table thead th { background: var(--primary-light); color: var(--text); font-weight: 700; white-space: nowrap; }
-        .subj-col { text-align: left !important; font-weight: 600; background: var(--surface-subtle); min-width: 210px; position: sticky; left: 0; z-index: 2; }
-        .score-table thead .subj-col { background: var(--primary-light); z-index: 3; }
-        .sub-row .subj-col { font-weight: 500; color: var(--text-muted); padding-left: 24px; background: #fbfdff; }
-        .sub-row td { background: #fbfdff; }
-        .score-input, .status-select { width: 100%; min-width: 74px; height: 36px; padding: 4px 6px; text-align: center; font-size: 0.9rem; }
-        .score-input.invalid { border-color: var(--danger); background: #fef2f2; }
-        .toolbar-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 16px; padding: 12px 14px; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); }
+        .score-table thead th { background: var(--surface-muted); color: var(--text); font-weight: 600; white-space: nowrap; }
+        .subj-col { text-align: left !important; font-weight: 500; background: var(--surface-tint); min-width: 215px; position: sticky; left: 0; z-index: 2; }
+        .score-table thead .subj-col { background: var(--surface-muted); z-index: 3; }
+        .sub-row .subj-col { color: var(--text-muted); padding-left: 24px; background: #fbfcfd; font-weight: 400; }
+        .sub-row td { background: #fbfcfd; }
+        .score-input, .status-select { width: 100%; min-width: 72px; height: 34px; padding: 4px 6px; text-align: center; font-size: 0.89rem; }
+        .score-input.invalid { border-color: var(--danger); background: var(--danger-soft); }
+        .toolbar-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: space-between; margin-bottom: 16px; padding: 12px 14px; background: var(--surface-tint); border: 1px solid var(--border); border-radius: var(--radius-md); }
         .file-picker { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         #excelFile { display: none; }
-        .holland-picker { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; justify-content: flex-end; min-width: 240px; }
-        .holland-picker select { padding: 8px 10px; max-width: 100%; }
-        .controls-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .holland-picker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; justify-content: flex-end; min-width: 230px; }
+        .holland-picker select { padding: 7px 10px; max-width: 100%; }
+        .controls-row { display: flex; flex-wrap: wrap; gap: 10px; }
+        .controls-row .btn-primary { flex: 1; min-width: 190px; }
         .results-section { display: none; }
-        .results-section.visible { display: block; }
-        .summary-badges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
-        .stat-pill { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; }
-        .stat-pill .stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
-        .stat-pill .stat-value { font-size: 1.05rem; font-weight: 700; color: var(--primary); }
-        .avg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 18px; }
-        .avg-chip { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fff; font-size: 0.88rem; }
+        .results-section.visible { display: flex; }
+        .summary-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+        .stat-cell { background: var(--surface-tint); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; }
+        .stat-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+        .stat-value { font-size: 1rem; font-weight: 700; color: var(--text); }
+        .avg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; margin-bottom: 18px; }
+        .avg-chip { display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font-size: 0.87rem; }
         .avg-chip strong { color: var(--primary); }
-        .suggestion-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
-        .suggestion-card { border: 1px solid #bae6fd; border-left: 4px solid var(--primary); background: #f0f9ff; border-radius: var(--radius-md); padding: 14px 16px; }
-        .suggestion-card.holland-match { border-color: #fde68a; border-left-color: var(--amber); background: #fffbeb; }
-        .suggestion-card h4 { margin: 0 0 6px 0; font-size: 0.98rem; }
-        .suggestion-card p { margin: 0; font-size: 0.9rem; color: var(--text); }
-        .chart-container { width: 100%; height: 340px; position: relative; }
-        details.warnings-box { margin-top: 12px; border: 1px solid #fde68a; background: #fffbeb; border-radius: var(--radius-sm); padding: 10px 14px; font-size: 0.88rem; color: #92400e; }
+        .suggestion-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+        .suggestion-item { border: 1px solid var(--border); border-left: 3px solid var(--primary); background: var(--surface-tint); border-radius: var(--radius-sm); padding: 12px 14px; }
+        .suggestion-item.holland-note { border-left-color: var(--accent); background: var(--accent-soft); border-color: var(--accent-border); }
+        .suggestion-item h4 { margin: 0 0 4px 0; font-size: 0.95rem; font-weight: 600; }
+        .suggestion-item p { margin: 0; font-size: 0.89rem; color: var(--text-secondary); }
+        .chart-container { width: 100%; height: 330px; position: relative; }
+        details.warnings-box { margin-top: 12px; border: 1px solid var(--accent-border); background: var(--accent-soft); border-radius: var(--radius-sm); padding: 9px 13px; font-size: 0.86rem; color: #92400e; }
         details.warnings-box summary { cursor: pointer; font-weight: 600; }
         details.warnings-box ul { margin: 8px 0 0 0; padding-left: 18px; }
         @media (max-width: 720px) {
-            .controls-grid, .summary-badges { grid-template-columns: 1fr; }
+            .summary-row { grid-template-columns: 1fr; }
             .holland-picker { justify-content: flex-start; }
-            .subj-col { min-width: 160px; }
+            .subj-col { min-width: 165px; }
         }
     </style>
 </head>
@@ -62,48 +62,37 @@
     <header class="site-header">
         <div class="header-inner">
             <a href="index.html" class="brand">
-                <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
-                <span>Đổi Mới Giáo Dục</span>
+                <span class="brand-mark">ĐM</span>
+                <span>Đổi mới giáo dục</span>
             </a>
 
             <nav class="nav-links" id="nav-links" aria-label="Điều hướng chính">
                 <a href="index.html">Trang chủ</a>
-                <a href="tuvantohop.html" class="active">Tổ hợp lớp 10</a>
-                <a href="holland_ai.html">Holland AI</a>
-                <a href="hotrohoctap.html">Tư vấn ĐH</a>
-                <a href="hocluyen.html">Hỗ trợ học tập</a>
+                <a href="tuvantohop.html" class="active">Chọn môn lớp 10</a>
+                <a href="holland_ai.html">Trắc nghiệm Holland</a>
+                <a href="hotrohoctap.html">Tra cứu tuyển sinh</a>
+                <a href="hocluyen.html">Góc ôn tập</a>
             </nav>
 
-            <div class="nav-actions">
-                <button type="button" class="icon-btn" id="btn-api-settings" title="Cấu hình máy chủ AI (Vercel)" aria-label="Cấu hình máy chủ AI">
-                    <i class="fas fa-cog"></i>
-                </button>
-                <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Mở menu" aria-expanded="false">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </div>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
         </div>
     </header>
 
-    <section class="page-banner">
-        <div class="page-banner-inner">
-            <div>
-                <h1><i class="fas fa-compass"></i> Tư Vấn Cụm Môn Lựa Chọn Lớp 10 (GDPT 2018)</h1>
-                <p>Nhập điểm trung bình từ lớp 6 đến lớp 9 (hoặc tải file Excel mẫu) kết hợp xu hướng Holland để phân tích cụm môn phù hợp.</p>
-            </div>
-            <span style="font-size: 0.84rem; opacity: 0.9;"><i class="fas fa-shield-alt"></i> Tự động lưu tạm trên trình duyệt</span>
+    <section class="page-head">
+        <div class="page-head-inner narrow">
+            <div class="breadcrumb"><a href="index.html">Trang chủ</a> / Chọn môn lớp 10</div>
+            <h1>Tư vấn cụm môn lựa chọn lớp 10 (GDPT 2018)</h1>
+            <p>Nhập điểm trung bình các môn từ lớp 6 đến lớp 9 hoặc tải file Excel mẫu để xem phân tích năng lực học tập và gợi ý cụm môn.</p>
         </div>
     </section>
 
     <main class="page-container narrow stack">
-        <div class="card">
-            <div class="notice notice-info">
-                <i class="fas fa-user-shield"></i>
-                <div><strong>Bảo mật (học sinh dưới 18 tuổi):</strong> Không nhập họ tên hay thông tin cá nhân. Điểm số chỉ được xử lý và lưu tạm ngay trên trình duyệt của bạn.</div>
+        <div class="panel">
+            <div class="note note-info">
+                <strong>Lưu ý dữ liệu:</strong> Không cần nhập họ tên hay thông tin cá nhân. Bảng điểm được tính toán và lưu tạm ngay trên trình duyệt của bạn. Ô bỏ trống sẽ được bỏ qua (không quy về 0 điểm).
             </div>
-            <div class="notice notice-warn">
-                <i class="fas fa-info-circle"></i>
-                <div><strong>Lưu ý GDPT 2018:</strong> Ở THCS, KHTN là môn tích hợp (nếu có điểm tách riêng Vật lí / Hóa học / Sinh học bạn có thể nhập thêm). Hệ thống <strong>không quy đổi thành mã khối đại học (A00, B00, D01, C00)</strong> và không tính ô bỏ trống là 0 điểm.</div>
+            <div class="note">
+                <strong>Về môn KHTN ở THCS:</strong> Bạn có thể nhập điểm KHTN gộp chung; nếu có điểm tách riêng Vật lí, Hóa học, Sinh học thì điền thêm vào 3 dòng phụ bên dưới. Hệ thống gợi ý theo cụm môn GDPT 2018, không quy đổi sang mã khối đại học (A00, B00, D01, C00).
             </div>
 
             <div class="table-wrap">
@@ -123,48 +112,51 @@
 
             <div class="toolbar-row">
                 <div class="file-picker">
-                    <label for="excelFile" class="btn btn-secondary btn-sm"><i class="fas fa-file-excel"></i> Chọn file điểm (.xlsx / .csv)</label>
-                    <span id="fileName" style="font-size: 0.86rem; color: var(--text-muted);">Chưa chọn file nào</span>
+                    <label for="excelFile" class="btn btn-outline btn-sm">Nạp file điểm (.xlsx / .csv)</label>
+                    <span id="fileName" style="font-size: 0.85rem; color: var(--text-muted);">Chưa chọn tệp</span>
                 </div>
                 <div class="holland-picker">
-                    <label for="holland-group" style="font-size: 0.88rem; font-weight: 600;">Xu hướng Holland:</label>
+                    <label for="holland-group" style="font-size: 0.87rem; font-weight: 600;">Nhóm Holland nổi trội:</label>
                     <select id="holland-group">
-                        <option value="">Chưa làm / Chưa rõ</option>
-                        <option value="R">R - Kỹ thuật (thực hành, máy móc)</option>
-                        <option value="I">I - Nghiên cứu (khoa học, phân tích)</option>
-                        <option value="A">A - Nghệ thuật (sáng tạo, ngôn ngữ)</option>
-                        <option value="S">S - Xã hội (giáo dục, cộng đồng)</option>
-                        <option value="E">E - Quản lý (kinh doanh, tổ chức)</option>
-                        <option value="C">C - Nghiệp vụ (số liệu, quy trình)</option>
+                        <option value="">Chưa làm / chưa rõ</option>
+                        <option value="R">R — Kỹ thuật (thực hành, máy móc)</option>
+                        <option value="I">I — Nghiên cứu (khoa học, phân tích)</option>
+                        <option value="A">A — Nghệ thuật (sáng tạo, ngôn ngữ)</option>
+                        <option value="S">S — Xã hội (giáo dục, cộng đồng)</option>
+                        <option value="E">E — Quản lý (kinh doanh, tổ chức)</option>
+                        <option value="C">C — Nghiệp vụ (số liệu, quy trình)</option>
                     </select>
                 </div>
             </div>
 
-            <div id="validation-alert" class="notice notice-error" style="display: none; white-space: pre-line;"></div>
+            <div id="validation-alert" class="note note-error" style="display: none; white-space: pre-line;"></div>
 
-            <div class="controls-grid">
-                <button type="button" class="btn btn-primary" id="btn-tuvan"><i class="fas fa-compass"></i> Phân tích &amp; tư vấn</button>
-                <a href="public/Mau_Bang_Diem_THCS.xlsx" download="Mau_Bang_Diem_THCS.xlsx" class="btn btn-success"><i class="fas fa-download"></i> Tải file Excel mẫu</a>
-                <button type="button" class="btn btn-danger" id="btn-xoa"><i class="fas fa-trash-alt"></i> Xóa dữ liệu</button>
+            <div class="controls-row">
+                <button type="button" class="btn btn-primary" id="btn-tuvan">Phân tích bảng điểm</button>
+                <a href="public/Mau_Bang_Diem_THCS.xlsx" download="Mau_Bang_Diem_THCS.xlsx" class="btn btn-outline">Tải file Excel mẫu</a>
+                <button type="button" class="btn btn-danger-outline" id="btn-xoa">Xóa bảng điểm</button>
             </div>
         </div>
 
         <section id="results-section" class="results-section stack" aria-live="polite">
-            <div class="card">
-                <h2 class="card-title"><i class="fas fa-lightbulb" style="color: var(--amber);"></i> Kết Quả Phân Tích &amp; Gợi Ý Cụm Môn Lớp 10</h2>
-                <div class="summary-badges" id="summary-badges"></div>
-                <h3 style="font-size: 0.98rem; margin-bottom: 10px;">Điểm trung bình các môn đã nhập</h3>
+            <div class="panel">
+                <h2 class="panel-title">Kết quả phân tích và gợi ý cụm môn lớp 10</h2>
+                <div class="summary-row" id="summary-badges"></div>
+
+                <h3 style="font-size: 0.94rem; margin-bottom: 10px;">Điểm trung bình các môn đã nhập</h3>
                 <div class="avg-grid" id="avg-grid"></div>
-                <h3 style="font-size: 0.98rem; margin-bottom: 10px;">Đề xuất cụm môn lựa chọn</h3>
+
+                <h3 style="font-size: 0.94rem; margin-bottom: 10px;">Gợi ý định hướng cụm môn</h3>
                 <div class="suggestion-list" id="suggestion-list"></div>
-                <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0;">
-                    <i class="fas fa-calculator"></i> <strong>Công thức:</strong> Điểm TB mỗi môn = trung bình cộng các năm (lớp 6–9) có nhập giá trị hợp lệ (bỏ qua ô trống).
+
+                <p style="font-size: 0.83rem; color: var(--text-muted); margin: 0;">
+                    Cách tính: Điểm trung bình mỗi môn bằng trung bình cộng các năm (lớp 6–9) có nhập điểm hợp lệ.
                 </p>
                 <div id="warnings-wrap"></div>
             </div>
 
-            <div class="card" id="chart-card">
-                <h2 class="card-title"><i class="fas fa-chart-area" style="color: var(--primary);"></i> Biểu Đồ Năng Lực Các Môn Đã Nhập</h2>
+            <div class="panel" id="chart-card">
+                <h2 class="panel-title">Biểu đồ điểm trung bình các môn đã nhập</h2>
                 <div class="chart-container"><canvas id="abilityChart"></canvas></div>
             </div>
         </section>
@@ -174,14 +166,13 @@
 
     <footer class="site-footer">
         <div class="footer-inner">
+            <p><strong>Dự án Đổi mới giáo dục</strong> — Thông tin mang tính tham khảo theo định hướng GDPT 2018.</p>
             <div class="footer-links">
                 <a href="index.html">Trang chủ</a>
                 <a href="holland_ai.html">Trắc nghiệm Holland</a>
-                <a href="hotrohoctap.html">Tư vấn Đại học</a>
-                <a href="hocluyen.html">Hỗ trợ Học tập</a>
+                <a href="hotrohoctap.html">Tra cứu tuyển sinh</a>
+                <a href="hocluyen.html">Góc ôn tập</a>
             </div>
-            <p><strong>Dự án Đổi Mới Giáo Dục</strong> • Hệ Thống Hỗ Trợ Học Tập &amp; Hướng Nghiệp Thông Minh</p>
-            <p>Thông tin mang tính tham khảo theo định hướng GDPT 2018; cách sắp xếp cụm môn lựa chọn lớp 10 thực tế tùy theo từng trường THPT.</p>
         </div>
     </footer>
 
@@ -197,9 +188,9 @@
             { id: 'gdcd', name: 'Giáo dục công dân', type: 'score', keyPrefix: 'GDCD', chartLabel: 'GDCD' },
             { id: 'lsdl', name: 'Lịch sử và Địa lý', type: 'score', keyPrefix: 'LSDL', chartLabel: 'Lịch sử & Địa lý' },
             { id: 'khtn', name: 'Khoa học tự nhiên (điểm gộp)', type: 'score', keyPrefix: 'KHTN', chartLabel: 'KHTN' },
-            { id: 'khtn_ly', name: 'Phân môn Vật lí (nếu có riêng)', type: 'optional_score', sub: true, keyPrefix: 'Ly', chartLabel: null },
-            { id: 'khtn_hoa', name: 'Phân môn Hóa học (nếu có riêng)', type: 'optional_score', sub: true, keyPrefix: 'Hoa', chartLabel: null },
-            { id: 'khtn_sinh', name: 'Phân môn Sinh học (nếu có riêng)', type: 'optional_score', sub: true, keyPrefix: 'Sinh', chartLabel: null },
+            { id: 'khtn_ly', name: '— Vật lí (nếu có điểm riêng)', type: 'optional_score', sub: true, keyPrefix: 'Ly', chartLabel: null },
+            { id: 'khtn_hoa', name: '— Hóa học (nếu có điểm riêng)', type: 'optional_score', sub: true, keyPrefix: 'Hoa', chartLabel: null },
+            { id: 'khtn_sinh', name: '— Sinh học (nếu có điểm riêng)', type: 'optional_score', sub: true, keyPrefix: 'Sinh', chartLabel: null },
             { id: 'cn', name: 'Công nghệ', type: 'score', keyPrefix: 'CongNghe', chartLabel: 'Công nghệ' },
             { id: 'th', name: 'Tin học', type: 'score', keyPrefix: 'Tin', chartLabel: 'Tin học' },
             { id: 'gdpt', name: 'Giáo dục thể chất', type: 'status', keyPrefix: 'GDTC', chartLabel: null },
@@ -208,12 +199,12 @@
         ];
 
         const HOLLAND_GUIDE = {
-            R: { title: 'Định hướng theo Holland R (Kỹ thuật)', desc: 'Nên ưu tiên các môn thực hành & ứng dụng như Vật lí, Công nghệ (Công nghiệp/Nông nghiệp), Tin học kết hợp Toán để hướng tới kỹ thuật, cơ khí, điện tử, tự động hóa.' },
-            I: { title: 'Định hướng theo Holland I (Nghiên cứu)', desc: 'Phù hợp cụm môn Khoa học tự nhiên (Vật lí, Hóa học, Sinh học, Tin học) kết hợp Toán để phát triển tư duy phân tích, nghiên cứu khoa học, công nghệ thông tin hoặc y sinh.' },
-            A: { title: 'Định hướng theo Holland A (Nghệ thuật)', desc: 'Nên cân nhắc Ngữ văn, Ngoại ngữ, Địa lí/Lịch sử kết hợp Mỹ thuật hoặc Âm nhạc (nếu trường THPT có tổ chức) để mở rộng hướng thiết kế, truyền thông, kiến trúc, ngôn ngữ.' },
-            S: { title: 'Định hướng theo Holland S (Xã hội)', desc: 'Phù hợp nhóm môn Khoa học xã hội (Lịch sử, Địa lí, Giáo dục kinh tế và pháp luật) hoặc Sinh học (nếu hướng về sức khỏe/tâm lý), phù hợp sư phạm, công tác xã hội, y tế, truyền thông.' },
-            E: { title: 'Định hướng theo Holland E (Quản lý)', desc: 'Nên cân nhắc Giáo dục kinh tế và pháp luật, Địa lí, Tin học kết hợp Toán & Ngoại ngữ để chuẩn bị cho quản trị kinh doanh, marketing, luật kinh tế, thương mại.' },
-            C: { title: 'Định hướng theo Holland C (Nghiệp vụ)', desc: 'Phù hợp cụm có Toán, Tin học, Giáo dục kinh tế và pháp luật — tạo nền tảng tốt cho kế toán, tài chính, phân tích dữ liệu, quản trị hệ thống.' }
+            R: { title: 'Kết hợp nhóm Holland R (Kỹ thuật)', desc: 'Nên ưu tiên các môn thực hành và ứng dụng như Vật lí, Công nghệ (Công nghiệp/Nông nghiệp), Tin học kết hợp Toán.' },
+            I: { title: 'Kết hợp nhóm Holland I (Nghiên cứu)', desc: 'Phù hợp cụm Khoa học tự nhiên (Vật lí, Hóa học, Sinh học, Tin học) kết hợp Toán cho các hướng khoa học, công nghệ thông tin hoặc y sinh.' },
+            A: { title: 'Kết hợp nhóm Holland A (Nghệ thuật)', desc: 'Nên cân nhắc Ngữ văn, Ngoại ngữ, Địa lí hoặc Lịch sử kết hợp Mỹ thuật / Âm nhạc (nếu trường THPT có tổ chức).' },
+            S: { title: 'Kết hợp nhóm Holland S (Xã hội)', desc: 'Phù hợp cụm Khoa học xã hội (Lịch sử, Địa lí, Giáo dục kinh tế và pháp luật) hoặc Sinh học nếu định hướng sức khỏe, tâm lý, sư phạm.' },
+            E: { title: 'Kết hợp nhóm Holland E (Quản lý)', desc: 'Nên cân nhắc Giáo dục kinh tế và pháp luật, Địa lí, Tin học kết hợp Toán và Ngoại ngữ cho hướng kinh doanh, luật, quản trị.' },
+            C: { title: 'Kết hợp nhóm Holland C (Nghiệp vụ)', desc: 'Phù hợp cụm có Toán, Tin học, Giáo dục kinh tế và pháp luật cho các ngành tài chính, kế toán, dữ liệu, quản trị hệ thống.' }
         };
 
         const GRADES = [6, 7, 8, 9];
@@ -225,17 +216,15 @@
             if (row.sub) tr.className = 'sub-row';
             const tdName = document.createElement('td');
             tdName.className = 'subj-col';
-            tdName.innerHTML = row.sub
-                ? `<i class="fas fa-level-up-alt fa-rotate-90" style="color: var(--primary); margin-right: 6px; font-size: 0.8em;"></i>${EduApp.escapeHtml(row.name)}`
-                : EduApp.escapeHtml(row.name);
+            tdName.textContent = row.name;
             tr.appendChild(tdName);
 
             GRADES.forEach((grade) => {
                 const td = document.createElement('td');
                 const inputId = `${row.id}${grade}`;
                 td.innerHTML = row.type === 'status'
-                    ? `<select id="${inputId}" class="status-select" aria-label="${EduApp.escapeHtml(row.name)} lớp ${grade}"><option value="">-- Chọn --</option><option value="Đạt">Đạt</option><option value="Chưa đạt">Chưa đạt</option></select>`
-                    : `<input type="number" step="0.01" min="0" max="10" id="${inputId}" class="score-input" placeholder="0 - 10" inputmode="decimal" aria-label="${EduApp.escapeHtml(row.name)} lớp ${grade}" />`;
+                    ? `<select id="${inputId}" class="status-select" aria-label="${EduApp.escapeHtml(row.name)} lớp ${grade}"><option value="">--</option><option value="Đạt">Đạt</option><option value="Chưa đạt">Chưa đạt</option></select>`
+                    : `<input type="number" step="0.01" min="0" max="10" id="${inputId}" class="score-input" placeholder="0–10" inputmode="decimal" aria-label="${EduApp.escapeHtml(row.name)} lớp ${grade}" />`;
                 tr.appendChild(td);
             });
             tbody.appendChild(tr);
@@ -265,7 +254,7 @@
                         const parsed = JSON.parse(savedHolland);
                         if (parsed?.top3 && HOLLAND_GUIDE[parsed.top3[0]]) {
                             hSelect.value = parsed.top3[0];
-                            EduApp.showToast(`Đã tự động đồng bộ nhóm Holland nổi trội (${parsed.top3[0]}) từ bài trắc nghiệm.`, 'info', 4000);
+                            EduApp.showToast(`Đã tự điền nhóm Holland (${parsed.top3[0]}) từ kết quả trắc nghiệm.`, 'info', 3500);
                         }
                     }
                 }
@@ -288,13 +277,13 @@
 
         function readExcelData(file) {
             if (!file) return;
-            if (typeof XLSX === 'undefined') { EduApp.showToast('Chưa tải được thư viện đọc file Excel.', 'error'); return; }
+            if (typeof XLSX === 'undefined') { EduApp.showToast('Không tải được thư viện đọc tệp Excel.', 'error'); return; }
             const reader = new FileReader();
             reader.onload = function (e) {
                 try {
                     const workbook = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
                     const jsonData = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
-                    if (!jsonData.length) { EduApp.showToast('File Excel không có dòng dữ liệu nào.', 'warn'); return; }
+                    if (!jsonData.length) { EduApp.showToast('Tệp Excel không có dữ liệu.', 'warn'); return; }
                     const row = jsonData[0];
                     let filled = 0;
                     SUBJECT_ROWS.forEach((subj) => GRADES.forEach((g) => {
@@ -307,9 +296,9 @@
                         }
                     }));
                     saveState();
-                    EduApp.showToast(`Đã nhập thành công ${filled} ô dữ liệu từ file.`, 'success');
+                    EduApp.showToast(`Đã nạp ${filled} ô dữ liệu từ tệp.`, 'success');
                 } catch (err) {
-                    EduApp.showToast('Lỗi đọc file: ' + err.message, 'error');
+                    EduApp.showToast('Lỗi đọc tệp: ' + err.message, 'error');
                 }
             };
             reader.readAsArrayBuffer(file);
@@ -317,7 +306,7 @@
 
         document.getElementById('excelFile').addEventListener('change', function (e) {
             const file = e.target.files[0] || null;
-            document.getElementById('fileName').textContent = file ? file.name : 'Chưa chọn file nào';
+            document.getElementById('fileName').textContent = file ? file.name : 'Chưa chọn tệp';
             if (file) readExcelData(file);
         });
 
@@ -336,13 +325,13 @@
                 data: {
                     labels,
                     datasets: [{
-                        label: 'Điểm TB các năm đã nhập (thang 10)',
+                        label: 'Điểm TB các năm đã nhập',
                         data: scores,
-                        backgroundColor: 'rgba(15, 118, 150, 0.2)',
-                        borderColor: '#0f7696',
+                        backgroundColor: 'rgba(30, 64, 175, 0.14)',
+                        borderColor: '#1e40af',
                         borderWidth: 2,
-                        pointBackgroundColor: '#0f7696',
-                        pointRadius: 4
+                        pointBackgroundColor: '#1e40af',
+                        pointRadius: 3.5
                     }]
                 },
                 options: {
@@ -352,7 +341,7 @@
                         r: {
                             min: 0, max: 10,
                             ticks: { stepSize: 2, backdropColor: 'transparent' },
-                            pointLabels: { font: { family: 'Be Vietnam Pro', size: 12, weight: '600' }, color: '#1e293b' }
+                            pointLabels: { font: { family: 'Be Vietnam Pro', size: 12, weight: '500' }, color: '#1f2937' }
                         }
                     },
                     plugins: { legend: { position: 'bottom' } }
@@ -373,7 +362,7 @@
                         if (!val) warnings.push(`${subj.name} (Lớp ${g}) chưa chọn Đạt / Chưa đạt.`);
                         else {
                             statuses.push(val);
-                            if (val === 'Chưa đạt') warnings.push(`${subj.name} (Lớp ${g}) ở mức "Chưa đạt", nên lưu ý rèn luyện thêm.`);
+                            if (val === 'Chưa đạt') warnings.push(`${subj.name} (Lớp ${g}) đang ở mức "Chưa đạt".`);
                         }
                     });
                     averages[subj.id] = statuses;
@@ -385,13 +374,13 @@
                     const raw = el.value.trim();
                     if (raw === '') {
                         el.classList.remove('invalid');
-                        if (subj.type === 'score') warnings.push(`${subj.name} (Lớp ${g}) đang để trống (bỏ qua, không tính là 0).`);
+                        if (subj.type === 'score') warnings.push(`${subj.name} (Lớp ${g}) để trống (được bỏ qua).`);
                         return;
                     }
                     const num = Number(raw);
                     if (Number.isNaN(num) || num < 0 || num > 10) {
                         el.classList.add('invalid');
-                        errors.push(`${subj.name} (Lớp ${g}): "${raw}" không hợp lệ (phải từ 0 đến 10).`);
+                        errors.push(`${subj.name} (Lớp ${g}): "${raw}" không hợp lệ (chỉ nhập từ 0 đến 10).`);
                     } else {
                         el.classList.remove('invalid');
                         nums.push(num);
@@ -401,8 +390,8 @@
             });
 
             if (errors.length > 0) {
-                alertBox.style.display = 'flex';
-                alertBox.innerHTML = `<i class="fas fa-exclamation-triangle"></i><div><strong>Vui lòng sửa lỗi dữ liệu:</strong><br>• ${errors.map(EduApp.escapeHtml).join('<br>• ')}</div>`;
+                alertBox.style.display = 'block';
+                alertBox.textContent = 'Vui lòng kiểm tra lại dữ liệu nhập:\n- ' + errors.join('\n- ');
                 resultsSection.classList.remove('visible');
                 return;
             }
@@ -420,7 +409,7 @@
             ].filter((x) => x.val !== null).sort((a, b) => b.val - a.val);
 
             if (!scoredEntries.length) {
-                EduApp.showToast('Bạn chưa nhập điểm môn nào. Hãy nhập ít nhất 1 môn để phân tích!', 'warn');
+                EduApp.showToast('Bạn cần nhập điểm ít nhất 1 môn trước khi phân tích.', 'warn');
                 return;
             }
 
@@ -429,9 +418,9 @@
             const holland = document.getElementById('holland-group').value;
 
             document.getElementById('summary-badges').innerHTML = `
-                <div class="stat-pill"><div class="stat-label">Điểm TB các môn đã nhập</div><div class="stat-value">${overallAvg.toFixed(2)} / 10</div></div>
-                <div class="stat-pill"><div class="stat-label">Môn nổi trội nhất</div><div class="stat-value" style="font-size: 0.94rem;">${EduApp.escapeHtml(top3)}</div></div>
-                <div class="stat-pill"><div class="stat-label">Xu hướng Holland</div><div class="stat-value">${holland ? `Nhóm ${EduApp.escapeHtml(holland)}` : 'Chưa chọn'}</div></div>
+                <div class="stat-cell"><div class="stat-label">Trung bình các môn đã nhập</div><div class="stat-value">${overallAvg.toFixed(2)} / 10</div></div>
+                <div class="stat-cell"><div class="stat-label">Môn có điểm cao nhất</div><div class="stat-value" style="font-size: 0.92rem;">${EduApp.escapeHtml(top3)}</div></div>
+                <div class="stat-cell"><div class="stat-label">Nhóm Holland</div><div class="stat-value">${holland ? `Nhóm ${EduApp.escapeHtml(holland)}` : 'Chưa chọn'}</div></div>
             `;
 
             const displaySubjects = [
@@ -453,34 +442,34 @@
             if (toan !== null && toan >= 7.0 && khtn !== null && khtn >= 7.0) {
                 const subList = [ly !== null ? `Vật lí (${ly.toFixed(2)})` : null, hoa !== null ? `Hóa học (${hoa.toFixed(2)})` : null, sinh !== null ? `Sinh học (${sinh.toFixed(2)})` : null].filter(Boolean).join(', ');
                 suggestions.push({
-                    title: 'Cụm môn thiên về Khoa học Tự nhiên',
+                    title: 'Nhóm môn thiên về Khoa học tự nhiên',
                     desc: hasSub
-                        ? `Bạn có nền tảng Toán (${toan.toFixed(2)}) và KHTN (${khtn.toFixed(2)}) tốt. Ưu tiên theo điểm phân môn: ${subList}${tin !== null && tin >= 7.5 ? `, kết hợp Tin học (${tin.toFixed(2)})` : ''}.`
-                        : `Toán (${toan.toFixed(2)}) và KHTN (${khtn.toFixed(2)}) nổi trội. Gợi ý cân nhắc nhóm Vật lí, Hóa học, Sinh học, Tin học kết hợp sở thích thực tế.`
+                        ? `Điểm Toán (${toan.toFixed(2)}) và KHTN (${khtn.toFixed(2)}) đạt mức tốt. Nên ưu tiên theo điểm phân môn: ${subList}${tin !== null && tin >= 7.5 ? `, kết hợp Tin học (${tin.toFixed(2)})` : ''}.`
+                        : `Điểm Toán (${toan.toFixed(2)}) và KHTN (${khtn.toFixed(2)}) nổi trội. Bạn có thể cân nhắc các môn Vật lí, Hóa học, Sinh học, Tin học tùy theo sở thích thực tế.`
                 });
             }
             if (van !== null && van >= 7.0 && lsdl !== null && lsdl >= 7.0) {
                 suggestions.push({
-                    title: 'Cụm môn thiên về Khoa học Xã hội & Ngôn ngữ',
-                    desc: `Ngữ văn (${van.toFixed(2)}) và Lịch sử & Địa lý (${lsdl.toFixed(2)}) đạt mức tốt. Phù hợp cụm Lịch sử, Địa lí, Giáo dục kinh tế và pháp luật${anh !== null && anh >= 7.0 ? `, kết hợp Ngoại ngữ (${anh.toFixed(2)})` : ''}.`
+                    title: 'Nhóm môn thiên về Khoa học xã hội và ngôn ngữ',
+                    desc: `Ngữ văn (${van.toFixed(2)}) và Lịch sử & Địa lý (${lsdl.toFixed(2)}) đạt mức tốt. Phù hợp cụm Lịch sử, Địa lí, Giáo dục kinh tế và pháp luật${anh !== null && anh >= 7.0 ? `, kết hợp phát huy Ngoại ngữ (${anh.toFixed(2)})` : ''}.`
                 });
             }
-            if (tin !== null && tin >= 7.5) suggestions.push({ title: 'Thế mạnh môn Tin học', desc: `Điểm TB Tin học đạt ${tin.toFixed(2)} — nên cân nhắc chọn Tin học trong cụm môn lựa chọn nếu trường THPT có tổ chức.` });
-            if (cn !== null && cn >= 7.5) suggestions.push({ title: 'Thế mạnh môn Công nghệ', desc: `Điểm TB Công nghệ đạt ${cn.toFixed(2)} — có thể cân nhắc Công nghệ (Công nghiệp hoặc Nông nghiệp) theo danh mục của trường THPT.` });
+            if (tin !== null && tin >= 7.5) suggestions.push({ title: 'Điểm Tin học nổi bật', desc: `Điểm trung bình Tin học đạt ${tin.toFixed(2)}, nên cân nhắc chọn Tin học nếu trường THPT có tổ chức.` });
+            if (cn !== null && cn >= 7.5) suggestions.push({ title: 'Điểm Công nghệ tốt', desc: `Điểm trung bình Công nghệ đạt ${cn.toFixed(2)}, có thể xem xét chọn môn Công nghệ trong cụm môn lựa chọn.` });
             if (holland && HOLLAND_GUIDE[holland]) suggestions.push({ ...HOLLAND_GUIDE[holland], isHolland: true });
-            if (!suggestions.length) suggestions.push({ title: 'Định hướng cân bằng & trao đổi thêm', desc: 'Chưa có nhóm môn đạt ngưỡng nổi trội (từ 7.0 trở lên). Bạn nên làm thêm Trắc nghiệm Holland và trao đổi với giáo viên chủ nhiệm để chọn cụm môn phù hợp.' });
+            if (!suggestions.length) suggestions.push({ title: 'Cần cân nhắc thêm cùng giáo viên', desc: 'Chưa có nhóm môn đạt ngưỡng 7.0 trở lên hoặc dữ liệu còn ít. Bạn nên làm thêm trắc nghiệm Holland và trao đổi cùng giáo viên chủ nhiệm để chọn cụm môn phù hợp.' });
 
             document.getElementById('suggestion-list').innerHTML = suggestions.map((s) => `
-                <div class="suggestion-card ${s.isHolland ? 'holland-match' : ''}">
-                    <h4><i class="fas ${s.isHolland ? 'fa-brain' : 'fa-check-circle'}"></i> ${EduApp.escapeHtml(s.title)}</h4>
+                <div class="suggestion-item ${s.isHolland ? 'holland-note' : ''}">
+                    <h4>${EduApp.escapeHtml(s.title)}</h4>
                     <p>${EduApp.escapeHtml(s.desc)}</p>
                 </div>
             `).join('');
 
             const warningsWrap = document.getElementById('warnings-wrap');
             warningsWrap.innerHTML = warnings.length
-                ? `<details class="warnings-box"><summary><i class="fas fa-exclamation-circle"></i> Lưu ý dữ liệu đầu vào (${warnings.length} mục)</summary><ul>${warnings.map((w) => `<li>${EduApp.escapeHtml(w)}</li>`).join('')}</ul></details>`
-                : `<div class="notice notice-success" style="margin-top: 12px; margin-bottom: 0;"><i class="fas fa-check-circle"></i><span>Dữ liệu đầu vào đầy đủ, không có cảnh báo.</span></div>`;
+                ? `<details class="warnings-box"><summary>Ghi chú dữ liệu đầu vào (${warnings.length} mục)</summary><ul>${warnings.map((w) => `<li>${EduApp.escapeHtml(w)}</li>`).join('')}</ul></details>`
+                : `<div class="note note-success" style="margin-top: 12px; margin-bottom: 0;">Dữ liệu nhập đầy đủ, không có ô bị thiếu.</div>`;
 
             const chartItems = SUBJECT_ROWS.filter((r) => r.chartLabel && averages[r.id] !== null);
             updateChart(chartItems.map((r) => r.chartLabel), chartItems.map((r) => Number(averages[r.id].toFixed(2))));
@@ -495,11 +484,11 @@
             document.getElementById('holland-group').value = '';
             document.getElementById('validation-alert').style.display = 'none';
             document.getElementById('results-section').classList.remove('visible');
-            document.getElementById('fileName').textContent = 'Chưa chọn file nào';
+            document.getElementById('fileName').textContent = 'Chưa chọn tệp';
             document.getElementById('excelFile').value = '';
             try { localStorage.removeItem(STORAGE_KEY); } catch {}
             if (abilityChart) { abilityChart.destroy(); abilityChart = null; }
-            EduApp.showToast('Đã xóa toàn bộ dữ liệu bảng điểm.', 'info');
+            EduApp.showToast('Đã xóa dữ liệu bảng điểm.', 'info');
         });
 
         loadState();

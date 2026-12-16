@@ -3,42 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Trắc nghiệm sở thích nghề nghiệp Holland (RIASEC) trực quan kèm biểu đồ Radar và chuyên gia AI hướng nghiệp.">
-    <title>Trắc Nghiệm Holland (RIASEC) - Đổi Mới Giáo Dục</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f7696'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='32' font-family='Arial'%3E🎓%3C/text%3E%3C/svg%3E">
+    <meta name="description" content="Trắc nghiệm sở thích nghề nghiệp theo mô hình Holland (RIASEC) kèm biểu đồ 6 nhóm tính cách và phần hỏi đáp định hướng ngành học.">
+    <title>Trắc nghiệm Holland (RIASEC) — Đổi mới giáo dục</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231e40af'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='26' font-weight='700' font-family='sans-serif'%3EĐM%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
     <style>
         .app-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-        .likert-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 0.82rem; color: var(--text-muted); background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 12px; }
-        .q-list { max-height: 440px; overflow-y: auto; padding-right: 4px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
-        .q-item { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-subtle); }
-        .q-text { font-size: 0.91rem; font-weight: 600; margin-bottom: 10px; color: var(--text); }
+        .likert-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.82rem; color: var(--text-muted); background: var(--surface-tint); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 12px; }
+        .q-list { max-height: 450px; overflow-y: auto; padding-right: 4px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 9px; }
+        .q-item { padding: 11px 13px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-tint); }
+        .q-text { font-size: 0.9rem; font-weight: 500; margin-bottom: 9px; color: var(--text); }
         .likert-pills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
         .likert-pill { position: relative; }
         .likert-pill input { position: absolute; opacity: 0; pointer-events: none; }
-        .likert-pill span { display: flex; align-items: center; justify-content: center; padding: 7px 4px; border-radius: 8px; border: 1px solid var(--border-strong); background: #fff; font-size: 0.86rem; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.15s; user-select: none; }
-        .likert-pill input:checked + span { background: var(--gradient-primary); border-color: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(15, 118, 150, 0.25); }
+        .likert-pill span { display: flex; align-items: center; justify-content: center; padding: 6px 4px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; user-select: none; }
+        .likert-pill input:checked + span { background: var(--primary); border-color: var(--primary); color: #fff; }
         .quiz-actions { display: flex; gap: 10px; flex-wrap: wrap; }
         .quiz-actions .btn-primary { flex: 1; }
-        .chart-wrap { width: 100%; height: 320px; position: relative; }
-        .riasec-badge-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: var(--primary-light); border: 1px solid #bae6fd; border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 14px; }
-        .riasec-code { font-size: 1.35rem; font-weight: 800; color: var(--primary); letter-spacing: 0.08em; }
-        .score-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin: 12px 0; }
+        .chart-wrap { width: 100%; height: 310px; position: relative; }
+        .riasec-summary-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: var(--primary-soft); border: 1px solid var(--primary-border); border-radius: var(--radius-md); padding: 11px 14px; margin-bottom: 14px; }
+        .riasec-code { font-size: 1.3rem; font-weight: 700; color: var(--primary); letter-spacing: 0.08em; }
+        .score-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 16px; margin: 12px 0; }
         .score-bar-item { font-size: 0.84rem; }
-        .score-bar-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 600; }
-        .score-bar-track { height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
-        .score-bar-fill { height: 100%; border-radius: 999px; background: var(--gradient-primary); transition: width 0.3s ease; }
-        .formula-box { background: var(--surface-subtle); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.84rem; color: var(--text-muted); margin-top: 12px; overflow-wrap: anywhere; }
-        .formula-box code { background: #e2e8f0; padding: 2px 5px; border-radius: 4px; color: var(--text); white-space: nowrap; }
-        .holland-chat-card { margin-top: 20px; }
-        .holland-chat-shell { height: 430px; min-height: 360px; }
+        .score-bar-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 500; }
+        .score-bar-track { height: 6px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
+        .score-bar-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.25s ease; }
+        .formula-note { background: var(--surface-tint); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 13px; font-size: 0.83rem; color: var(--text-muted); margin-top: 12px; overflow-wrap: anywhere; }
+        .formula-note code { background: var(--surface-muted); padding: 1px 5px; border-radius: 4px; color: var(--text); white-space: nowrap; }
+        .qa-section { margin-top: 20px; }
+        .holland-qa { height: 420px; min-height: 360px; }
         @media (max-width: 960px) { .app-grid { grid-template-columns: 1fr; } }
         @media (max-width: 520px) { .score-bars { grid-template-columns: 1fr; } .q-list { max-height: none; } }
     </style>
@@ -47,97 +46,88 @@
     <header class="site-header">
         <div class="header-inner">
             <a href="index.html" class="brand">
-                <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
-                <span>Đổi Mới Giáo Dục</span>
+                <span class="brand-mark">ĐM</span>
+                <span>Đổi mới giáo dục</span>
             </a>
 
             <nav class="nav-links" id="nav-links" aria-label="Điều hướng chính">
                 <a href="index.html">Trang chủ</a>
-                <a href="tuvantohop.html">Tổ hợp lớp 10</a>
-                <a href="holland_ai.html" class="active">Holland AI</a>
-                <a href="hotrohoctap.html">Tư vấn ĐH</a>
-                <a href="hocluyen.html">Hỗ trợ học tập</a>
+                <a href="tuvantohop.html">Chọn môn lớp 10</a>
+                <a href="holland_ai.html" class="active">Trắc nghiệm Holland</a>
+                <a href="hotrohoctap.html">Tra cứu tuyển sinh</a>
+                <a href="hocluyen.html">Góc ôn tập</a>
             </nav>
 
-            <div class="nav-actions">
-                <button type="button" class="icon-btn" id="btn-api-settings" title="Cấu hình máy chủ AI (Vercel)" aria-label="Cấu hình máy chủ AI">
-                    <i class="fas fa-cog"></i>
-                </button>
-                <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Mở menu" aria-expanded="false">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </div>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
         </div>
     </header>
 
-    <section class="page-banner">
-        <div class="page-banner-inner">
-            <div>
-                <h1><i class="fas fa-brain"></i> Trắc Nghiệm Holland (RIASEC) &amp; AI Hướng Nghiệp</h1>
-                <p>Đánh giá mức độ yêu thích ở 12 hoạt động để khám phá 3 nhóm tính cách nghề nghiệp nổi trội nhất của bạn.</p>
-            </div>
+    <section class="page-head">
+        <div class="page-head-inner">
+            <div class="breadcrumb"><a href="index.html">Trang chủ</a> / Trắc nghiệm Holland</div>
+            <h1>Trắc nghiệm sở thích nghề nghiệp (Holland - RIASEC)</h1>
+            <p>Đánh giá mức độ yêu thích với 12 hoạt động quen thuộc để xác định 3 nhóm tính cách nổi trội nhất của bạn.</p>
         </div>
     </section>
 
     <main class="page-container">
         <div class="app-grid">
-            <div class="card">
-                <div class="notice notice-info">
-                    <i class="fas fa-user-shield"></i>
-                    <div><strong>Bảo mật:</strong> Không thu họ tên hay thông tin cá nhân. Biểu đồ sẽ tự cập nhật ngay khi bạn chọn điểm.</div>
+            <div class="panel">
+                <div class="note note-info">
+                    Không thu thập họ tên hay thông tin cá nhân. Biểu đồ bên cạnh tự động cập nhật ngay khi bạn chọn mức điểm.
                 </div>
                 <div class="likert-legend">
-                    <span><strong>1</strong> = Rất không thích</span>
-                    <span><strong>2</strong> = Không thích</span>
-                    <span><strong>3</strong> = Bình thường</span>
-                    <span><strong>4</strong> = Thích</span>
-                    <span><strong>5</strong> = Rất thích</span>
+                    <span><strong>1</strong>: Rất không thích</span>
+                    <span><strong>2</strong>: Không thích</span>
+                    <span><strong>3</strong>: Bình thường</span>
+                    <span><strong>4</strong>: Thích</span>
+                    <span><strong>5</strong>: Rất thích</span>
                 </div>
                 <div class="q-list" id="question-list"></div>
                 <div class="quiz-actions">
-                    <button type="button" class="btn btn-primary" id="btn-save-riasec"><i class="fas fa-check-circle"></i> Lưu kết quả &amp; đồng bộ Tư vấn lớp 10</button>
-                    <button type="button" class="btn btn-secondary" id="btn-reset-riasec"><i class="fas fa-undo"></i> Đặt lại</button>
+                    <button type="button" class="btn btn-primary" id="btn-save-riasec">Lưu kết quả sang mục Chọn môn lớp 10</button>
+                    <button type="button" class="btn btn-outline" id="btn-reset-riasec">Đặt lại</button>
                 </div>
             </div>
 
-            <div class="card">
-                <h2 class="card-title"><i class="fas fa-chart-pie" style="color: var(--primary);"></i> Biểu Đồ Sở Thích Nghề Nghiệp (RIASEC)</h2>
-                <div class="riasec-badge-row">
+            <div class="panel">
+                <h2 class="panel-title">Biểu đồ 6 nhóm sở thích (RIASEC)</h2>
+                <div class="riasec-summary-bar">
                     <div>
-                        <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">MÃ HOLLAND NỔI TRỘI</div>
+                        <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">3 nhóm nổi trội nhất</div>
                         <div class="riasec-code" id="top3-code">RIA</div>
                     </div>
-                    <a href="tuvantohop.html" class="btn btn-secondary btn-sm">Sang Tư vấn lớp 10 <i class="fas fa-arrow-right"></i></a>
+                    <a href="tuvantohop.html" class="btn btn-outline btn-sm">Qua mục Chọn môn lớp 10 &rarr;</a>
                 </div>
                 <div class="chart-wrap"><canvas id="riasecChart"></canvas></div>
                 <div class="score-bars" id="score-bars"></div>
-                <div class="formula-box">
-                    <strong>Cách tính điểm công khai:</strong> Mỗi nhóm gồm 2 câu (tổng thô từ 2 đến 10 điểm).
-                    Điểm quy đổi thang 100 = <code>((Tổng điểm nhóm - 2) / 8) * 100</code>.
+                <div class="formula-note">
+                    <strong>Cách tính:</strong> Mỗi nhóm gồm 2 câu (tổng thô từ 2 đến 10 điểm). Điểm quy đổi thang 100 = <code>((Tổng điểm nhóm - 2) / 8) * 100</code>.
                 </div>
             </div>
         </div>
 
-        <section class="holland-chat-card">
-            <div class="chat-shell holland-chat-shell">
-                <div class="chat-toolbar">
-                    <div style="font-weight: 700; display: flex; align-items: center; gap: 8px;"><i class="fas fa-comments" style="color: var(--primary);"></i> Trò chuyện cùng Chuyên gia AI Hướng nghiệp</div>
-                    <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-chat"><i class="fas fa-broom"></i> Xóa hội thoại</button>
+        <section class="qa-section">
+            <div class="qa-box holland-qa">
+                <div class="qa-bar">
+                    <span><strong>Hỏi đáp thêm về kết quả Holland</strong> (tự động đọc mã RIASEC hiện tại của bạn)</span>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-clear-chat">Làm mới</button>
                 </div>
-                <div class="chat-messages" id="holland-chat-log">
-                    <div class="msg-row bot">
-                        <div class="msg-avatar"><i class="fas fa-robot"></i></div>
-                        <div class="msg-bubble markdown-body">Xin chào! Mình sẽ đọc trực tiếp <strong>mã RIASEC</strong> từ biểu đồ phía trên để tư vấn ngành học, môi trường làm việc và cụm môn lớp 10 phù hợp cho bạn.</div>
+                <div class="qa-messages" id="holland-chat-log">
+                    <div class="msg-item bot">
+                        <div class="msg-sender">Hỗ trợ hướng nghiệp</div>
+                        <div class="msg-body markdown-body">Sau khi chọn điểm ở 12 câu phía trên, bạn có thể đặt câu hỏi tại đây để xem gợi ý ngành học, môi trường làm việc hoặc cụm môn lớp 10 phù hợp với mã RIASEC của mình.</div>
                     </div>
                 </div>
-                <div class="quick-prompts">
-                    <button type="button" class="prompt-chip" data-prompt="Phân tích chi tiết mã RIASEC hiện tại của mình và gợi ý 5 ngành học phù hợp.">Phân tích mã RIASEC &amp; gợi ý ngành</button>
-                    <button type="button" class="prompt-chip" data-prompt="Với mã RIASEC này, mình nên ưu tiên cụm môn lựa chọn lớp 10 nào theo GDPT 2018?">Gợi ý cụm môn lớp 10</button>
-                    <button type="button" class="prompt-chip" data-prompt="Điểm mạnh và điểm cần lưu ý của nhóm tính cách nổi trội nhất của mình là gì?">Điểm mạnh &amp; lưu ý</button>
+                <div class="sample-row">
+                    <span>Câu hỏi mẫu:</span>
+                    <button type="button" class="sample-btn" data-prompt="Phân tích mã RIASEC hiện tại của mình và gợi ý 5 ngành học phù hợp.">Gợi ý ngành học theo mã RIASEC</button>
+                    <button type="button" class="sample-btn" data-prompt="Với mã RIASEC này, mình nên ưu tiên cụm môn lựa chọn lớp 10 nào theo GDPT 2018?">Cụm môn lớp 10 phù hợp</button>
+                    <button type="button" class="sample-btn" data-prompt="Điểm mạnh và điểm cần lưu ý của nhóm tính cách nổi trội nhất của mình là gì?">Điểm mạnh &amp; lưu ý</button>
                 </div>
-                <form class="chat-form" id="holland-chat-form">
-                    <textarea id="holland-chat-input" rows="1" maxlength="1000" placeholder="Hỏi thêm AI về kết quả RIASEC của bạn..." aria-label="Nhập câu hỏi hướng nghiệp"></textarea>
-                    <button type="submit" class="btn btn-primary" id="holland-send-btn" aria-label="Gửi câu hỏi"><i class="fas fa-paper-plane"></i></button>
+                <form class="qa-form" id="holland-chat-form">
+                    <textarea id="holland-chat-input" rows="1" maxlength="1000" placeholder="Nhập câu hỏi về kết quả RIASEC của bạn..." aria-label="Nhập câu hỏi hướng nghiệp"></textarea>
+                    <button type="submit" class="btn btn-primary" id="holland-send-btn">Gửi</button>
                 </form>
             </div>
         </section>
@@ -145,14 +135,13 @@
 
     <footer class="site-footer">
         <div class="footer-inner">
+            <p><strong>Dự án Đổi mới giáo dục</strong> — Thang câu hỏi rút gọn tham khảo theo O*NET Interest Profiler.</p>
             <div class="footer-links">
                 <a href="index.html">Trang chủ</a>
-                <a href="tuvantohop.html">Tư vấn tổ hợp lớp 10</a>
-                <a href="hotrohoctap.html">Tư vấn Đại học</a>
-                <a href="hocluyen.html">Hỗ trợ Học tập</a>
+                <a href="tuvantohop.html">Chọn môn lớp 10</a>
+                <a href="hotrohoctap.html">Tra cứu tuyển sinh</a>
+                <a href="hocluyen.html">Góc ôn tập</a>
             </div>
-            <p><strong>Dự án Đổi Mới Giáo Dục</strong> • Hệ Thống Hỗ Trợ Học Tập &amp; Hướng Nghiệp Thông Minh</p>
-            <p>Thang đánh giá lấy cảm hứng rút gọn từ O*NET Interest Profiler • Kết quả chỉ mang tính chất tham khảo.</p>
         </div>
     </footer>
 
@@ -190,11 +179,11 @@
             type: 'radar',
             data: {
                 labels: ORDER.map((k) => GROUP_NAMES[k]),
-                datasets: [{ label: 'Điểm quy đổi (0 - 100)', data: [50, 50, 50, 50, 50, 50], backgroundColor: 'rgba(15, 118, 150, 0.2)', borderColor: '#0f7696', borderWidth: 2, pointBackgroundColor: '#0f7696', pointRadius: 4 }]
+                datasets: [{ label: 'Điểm quy đổi (0–100)', data: [50, 50, 50, 50, 50, 50], backgroundColor: 'rgba(30, 64, 175, 0.14)', borderColor: '#1e40af', borderWidth: 2, pointBackgroundColor: '#1e40af', pointRadius: 3.5 }]
             },
             options: {
                 responsive: true, maintainAspectRatio: false,
-                scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, backdropColor: 'transparent' }, pointLabels: { font: { family: 'Be Vietnam Pro', size: 11, weight: '600' }, color: '#1e293b' } } },
+                scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, backdropColor: 'transparent' }, pointLabels: { font: { family: 'Be Vietnam Pro', size: 11, weight: '500' }, color: '#1f2937' } } },
                 plugins: { legend: { position: 'bottom' } }
             }
         });
@@ -244,7 +233,7 @@
         qList.addEventListener('change', () => calculateHolland(true));
         document.getElementById('btn-save-riasec').addEventListener('click', () => {
             calculateHolland(true);
-            EduApp.showToast(`Đã lưu mã RIASEC nổi trội (${latestScores.top3}) và đồng bộ với trang Tư vấn lớp 10!`, 'success');
+            EduApp.showToast(`Đã lưu mã ${latestScores.top3} để dùng bên mục Chọn môn lớp 10.`, 'success');
         });
         document.getElementById('btn-reset-riasec').addEventListener('click', () => {
             QUESTIONS.forEach((q) => { const r = document.querySelector(`input[name="${q.id}"][value="3"]`); if (r) r.checked = true; });
@@ -260,24 +249,24 @@
         let isBusy = false, chatHistory = [];
 
         function appendMessage(role, contentHtml, rawText = '', isError = false) {
-            const row = document.createElement('div');
-            row.className = `msg-row ${role}${isError ? ' error' : ''}`;
-            const icon = role === 'user' ? 'fa-user' : (isError ? 'fa-exclamation-triangle' : 'fa-robot');
-            row.innerHTML = `<div class="msg-avatar"><i class="fas ${icon}"></i></div><div class="msg-bubble ${role === 'bot' ? 'markdown-body' : ''}">${contentHtml}</div>`;
+            const item = document.createElement('div');
+            item.className = `msg-item ${role}${isError ? ' error' : ''}`;
+            const sender = role === 'user' ? 'Bạn' : 'Hỗ trợ hướng nghiệp';
+            item.innerHTML = `<div class="msg-sender">${sender}</div><div class="msg-body ${role === 'bot' ? 'markdown-body' : ''}">${contentHtml}</div>`;
             if (role === 'bot' && rawText && !isError) {
-                const actions = document.createElement('div');
-                actions.className = 'msg-actions';
+                const foot = document.createElement('div');
+                foot.className = 'msg-foot';
                 const copyBtn = document.createElement('button');
                 copyBtn.type = 'button';
-                copyBtn.className = 'msg-copy-btn';
-                copyBtn.innerHTML = '<i class="fas fa-copy"></i> Sao chép';
+                copyBtn.className = 'copy-link';
+                copyBtn.textContent = 'Sao chép';
                 copyBtn.addEventListener('click', () => EduApp.copyText(rawText, copyBtn));
-                actions.appendChild(copyBtn);
-                row.querySelector('.msg-bubble').appendChild(actions);
+                foot.appendChild(copyBtn);
+                item.querySelector('.msg-body').appendChild(foot);
             }
-            chatLog.appendChild(row);
+            chatLog.appendChild(item);
             chatLog.scrollTop = chatLog.scrollHeight;
-            return row;
+            return item;
         }
 
         async function sendHollandMessage(text) {
@@ -287,19 +276,18 @@
             chatInput.value = '';
             isBusy = true;
             sendBtn.disabled = true;
-            const loadingRow = appendMessage('bot', '<div class="typing-dots"><span></span><span></span><span></span></div>');
+            const loadingRow = appendMessage('bot', '<em>Đang tổng hợp gợi ý...</em>');
             const context = `Mã RIASEC nổi trội: ${latestScores.top3}. Điểm thang 100: ${ORDER.map((k) => `${k}=${latestScores[k]}`).join(', ')}.`;
             try {
                 const data = await EduApp.callChatAPI({ message: q, type: 'holland', history: chatHistory, context });
                 loadingRow.remove();
-                const reply = data.reply || 'Không có phản hồi từ AI.';
+                const reply = data.reply || 'Chưa có phản hồi, bạn thử hỏi lại nhé.';
                 appendMessage('bot', EduApp.renderMarkdown(reply), reply);
                 chatHistory.push({ role: 'user', text: q }, { role: 'model', text: reply });
                 if (chatHistory.length > 8) chatHistory = chatHistory.slice(-8);
             } catch (err) {
                 loadingRow.remove();
-                const extraBtn = err.isStaticHostError ? `<div style="margin-top:8px;"><button type="button" class="btn btn-secondary btn-sm" onclick="EduApp.openApiSettingsModal()"><i class="fas fa-cog"></i> Cấu hình URL Vercel</button></div>` : '';
-                appendMessage('bot', `<strong>Lỗi:</strong> ${EduApp.escapeHtml(err.message)}${extraBtn}`, '', true);
+                appendMessage('bot', EduApp.escapeHtml(err.message), '', true);
             } finally {
                 isBusy = false;
                 sendBtn.disabled = false;
@@ -309,10 +297,10 @@
 
         chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); chatForm.requestSubmit(); } });
         chatForm.addEventListener('submit', (e) => { e.preventDefault(); sendHollandMessage(chatInput.value); });
-        document.querySelectorAll('.prompt-chip').forEach((chip) => chip.addEventListener('click', () => sendHollandMessage(chip.dataset.prompt)));
+        document.querySelectorAll('.sample-btn').forEach((btn) => btn.addEventListener('click', () => sendHollandMessage(btn.dataset.prompt)));
         document.getElementById('btn-clear-chat').addEventListener('click', () => {
             chatHistory = [];
-            chatLog.innerHTML = `<div class="msg-row bot"><div class="msg-avatar"><i class="fas fa-robot"></i></div><div class="msg-bubble markdown-body">Đã làm mới cuộc trò chuyện. Bạn muốn hỏi thêm gì về mã <strong>${EduApp.escapeHtml(latestScores.top3)}</strong> của mình?</div></div>`;
+            chatLog.innerHTML = `<div class="msg-item bot"><div class="msg-sender">Hỗ trợ hướng nghiệp</div><div class="msg-body markdown-body">Đã làm mới phần hỏi đáp. Bạn muốn tìm hiểu thêm gì về mã <strong>${EduApp.escapeHtml(latestScores.top3)}</strong>?</div></div>`;
         });
         loadSavedHolland();
     </script>
